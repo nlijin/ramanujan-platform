@@ -95,7 +95,7 @@ export default function Timeline() {
           <h1 className="text-5xl sm:text-6xl font-bold text-gray-900 mb-4">
             Timeline of
             <span className="block bg-linear-to-r from-indigo-600 via-purple-600 to-amber-500 bg-clip-text text-transparent">
-              Ramanujan's Life
+              Ramanujan&apos;s Life
             </span>
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -187,10 +187,10 @@ export default function Timeline() {
           className="mt-16 bg-indigo-50 rounded-lg p-8 border border-indigo-200 text-center"
         >
           <p className="text-gray-700 leading-relaxed max-w-2xl mx-auto">
-            Though Ramanujan's life was brief, his mathematical contributions
-            continue to inspire and challenge mathematicians more than a century
-            after his death. His work remains as relevant today as it was in his
-            lifetime.
+            Though Ramanujan&apos;s life was brief, his mathematical
+            contributions continue to inspire and challenge mathematicians more
+            than a century after his death. His work remains as relevant today
+            as it was in his lifetime.
           </p>
         </motion.div>
       </motion.div>
