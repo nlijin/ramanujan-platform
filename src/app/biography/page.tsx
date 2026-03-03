@@ -130,8 +130,8 @@ export default function Biography() {
           className="mt-16 bg-gradient-to-r from-indigo-50 to-amber-50 rounded-xl p-8 sm:p-10 border border-indigo-100"
         >
           <p className="text-2xl font-serif text-indigo-900 italic text-center mb-3">
-            "An equation means nothing to me unless it expresses a thought of
-            God."
+            &quot;An equation means nothing to me unless it expresses a thought
+            of God.&quot;
           </p>
           <p className="text-center text-indigo-600 font-semibold">
             — Srinivasa Ramanujan

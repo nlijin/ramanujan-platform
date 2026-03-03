@@ -33,6 +33,27 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
   min-height: 100vh;
+  position: relative;
+}
+
+/* Subtle animated background overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    45deg,
+    rgba(79, 70, 229, 0.02) 0%,
+    rgba(168, 85, 247, 0.02) 50%,
+    rgba(79, 70, 229, 0.02) 100%
+  );
+  background-size: 400% 400%;
+  animation: softGradientShift 25s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
 }
 
 html,
@@ -65,20 +86,18 @@ button {
   background: #3730a3;
 }
 
-/* Custom scrollbar styling */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f5f3ff;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #4f46e5;
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #3730a3;
+/* Subtle gradient animation keyframes */
+@keyframes softGradientShift {
+  0% {
+    background-position: 0% 50%;
+    opacity: 0.5;
+  }
+  50% {
+    background-position: 100% 50%;
+    opacity: 0.8;
+  }
+  100% {
+    background-position: 0% 50%;
+    opacity: 0.5;
+  }
 }

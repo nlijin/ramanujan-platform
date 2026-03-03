@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import Button from "@/components/Button";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -69,62 +70,54 @@ export default function Home() {
             className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center pt-8"
             variants={itemVariants}
           >
-            <Link
-              href="/biography"
-              className="group relative px-8 py-4 text-lg font-semibold rounded-lg overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95"
-            >
-              {/* Glow effect background */}
-              <div className="absolute inset-0 bg-linear-to-r from-indigo-600 to-purple-600 rounded-lg opacity-100 group-hover:opacity-110 blur-lg transition-all duration-300 -z-10 group-hover:blur-xl"></div>
-
-              {/* Main button background */}
-              <div className="absolute inset-0 bg-linear-to-r from-indigo-600 to-purple-600 rounded-lg"></div>
-
-              {/* Button content */}
-              <span className="relative text-white flex items-center justify-center gap-2">
-                <svg
-                  className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                  />
-                </svg>
+            <Link href="/biography">
+              <Button
+                variant="primary"
+                size="lg"
+                icon={
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M13 5l7 7-7 7M5 5l7 7-7 7"
+                    />
+                  </svg>
+                }
+                iconPosition="right"
+              >
                 Explore Life
-              </span>
+              </Button>
             </Link>
 
-            <Link
-              href="/mathematics"
-              className="group relative px-8 py-4 text-lg font-semibold rounded-lg overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95"
-            >
-              {/* Glow effect background */}
-              <div className="absolute inset-0 bg-linear-to-r from-amber-500 to-orange-500 rounded-lg opacity-100 group-hover:opacity-110 blur-lg transition-all duration-300 -z-10 group-hover:blur-xl"></div>
-
-              {/* Main button background */}
-              <div className="absolute inset-0 bg-linear-to-r from-amber-500 to-orange-500 rounded-lg"></div>
-
-              {/* Button content */}
-              <span className="relative text-white flex items-center justify-center gap-2">
-                <svg
-                  className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5h.01"
-                  />
-                </svg>
+            <Link href="/mathematics">
+              <Button
+                variant="primary"
+                size="lg"
+                icon={
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5h.01"
+                    />
+                  </svg>
+                }
+                iconPosition="right"
+              >
                 Discover Mathematics
-              </span>
+              </Button>
             </Link>
           </motion.div>
 
