@@ -1,28 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-
-const sectionVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-    },
-  },
-};
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-      delayChildren: 0.1,
-    },
-  },
-};
+import AnimatedSection from "@/components/animations/AnimatedSection";
 
 const sections = [
   {
@@ -68,76 +47,109 @@ const sections = [
 
 export default function Biography() {
   return (
-    <div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8">
-      <motion.div
-        className="max-w-4xl mx-auto"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        {/* Page Header */}
-        <motion.div variants={sectionVariants} className="mb-16 text-center">
-          <h1 className="text-5xl sm:text-6xl font-bold text-gray-900 mb-4">
-            The Life of
-            <span className="block bg-linear-to-r from-indigo-600 via-purple-600 to-amber-500 bg-clip-text text-transparent">
-              Srinivasa Ramanujan
-            </span>
-          </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            A journey through the life of a mathematical genius who changed
-            mathematics forever
-          </p>
-        </motion.div>
+    <div className="min-h-screen flex flex-col">
+      {/* Parallax Cambridge Section */}
+      <section className="relative w-full h-85 sm:h-105 md:h-125 lg:h-150 flex items-center justify-center overflow-hidden">
+        <div
+          className="absolute inset-0 w-full h-full bg-cover bg-center will-change-transform"
+          style={{
+            backgroundImage: `url('/images/cambridge.jpg')`,
+            backgroundAttachment: "fixed",
+          }}
+        />
+        {/* Dark gradient overlay */}
+        <div className="absolute inset-0 bg-linear-to-b from-black/70 via-black/40 to-black/70" />
+        {/* Centered quote */}
+        <div className="relative z-10 flex flex-col items-center justify-center w-full h-full px-4">
+          <motion.blockquote
+            className="max-w-2xl mx-auto text-center text-white text-2xl sm:text-3xl md:text-4xl font-serif italic drop-shadow-lg"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.22, 0.61, 0.36, 1] }}
+          >
+            &ldquo;Pure mathematics is, in its way, the poetry of logical
+            ideas.&rdquo;
+          </motion.blockquote>
+          <motion.span
+            className="block mt-4 text-indigo-100 text-lg font-semibold"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.9, delay: 0.4 }}
+          >
+            — David Hilbert
+          </motion.span>
+        </div>
+      </section>
 
-        {/* Sections */}
-        {sections.map((section, index) => (
-          <motion.div key={section.id} variants={sectionVariants}>
-            {/* Section Card */}
-            <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 p-8 sm:p-10 mb-8">
-              {/* Section Title */}
-              <h2 className="text-3xl sm:text-4xl font-bold text-indigo-600 mb-6">
-                {section.title}
-              </h2>
+      <div className="flex-1 py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          {/* Page Header */}
+          <AnimatedSection direction="up" className="mb-16 text-center">
+            <h1 className="text-5xl sm:text-6xl font-bold text-gray-900 mb-4">
+              The Life of
+              <span className="block bg-linear-to-r from-indigo-600 via-purple-600 to-amber-500 bg-clip-text text-transparent">
+                Srinivasa Ramanujan
+              </span>
+            </h1>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              A journey through the life of a mathematical genius who changed
+              mathematics forever
+            </p>
+          </AnimatedSection>
 
-              {/* Gradient Divider */}
-              <div className="h-0.5 w-20 bg-linear-to-r from-indigo-500 to-amber-500 mb-6 rounded-full"></div>
+          {/* Sections */}
+          {sections.map((section, index) => (
+            <AnimatedSection
+              key={section.id}
+              delay={index * 0.1}
+              direction="up"
+            >
+              {/* Section Card */}
+              <div className="bg-white/80 backdrop-blur-sm rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-8 sm:p-10 mb-8 border border-indigo-50 hover:border-indigo-200">
+                {/* Section Title */}
+                <h2 className="text-3xl sm:text-4xl font-bold text-indigo-600 mb-6">
+                  {section.title}
+                </h2>
 
-              {/* Section Content */}
-              <div className="space-y-5">
-                {section.content.map((paragraph, idx) => (
-                  <p
-                    key={idx}
-                    className="text-lg text-gray-700 leading-relaxed hyphens-auto"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
+                {/* Gradient Divider */}
+                <div className="h-0.5 w-20 bg-linear-to-r from-indigo-500 to-amber-500 mb-6 rounded-full"></div>
+
+                {/* Section Content */}
+                <div className="space-y-5">
+                  {section.content.map((paragraph, idx) => (
+                    <p
+                      key={idx}
+                      className="text-lg text-gray-700 leading-relaxed hyphens-auto"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
               </div>
+
+              {/* Section Separator */}
+              {index < sections.length - 1 && (
+                <div className="flex justify-center mb-8">
+                  <div className="h-1 w-16 bg-linear-to-r from-transparent via-indigo-300 to-transparent rounded-full"></div>
+                </div>
+              )}
+            </AnimatedSection>
+          ))}
+
+          {/* Closing Quote */}
+          <AnimatedSection delay={0.2} direction="up">
+            <div className="mt-16 bg-linear-to-r from-indigo-50 to-amber-50 rounded-xl p-8 sm:p-10 border border-indigo-100">
+              <p className="text-2xl font-serif text-indigo-900 italic text-center mb-3">
+                &quot;An equation means nothing to me unless it expresses a
+                thought of God.&quot;
+              </p>
+              <p className="text-center text-indigo-600 font-semibold">
+                — Srinivasa Ramanujan
+              </p>
             </div>
-
-            {/* Section Separator */}
-            {index < sections.length - 1 && (
-              <div className="flex justify-center mb-8">
-                <div className="h-1 w-16 bg-linear-to-r from-transparent via-indigo-300 to-transparent rounded-full"></div>
-              </div>
-            )}
-          </motion.div>
-        ))}
-
-        {/* Closing Quote */}
-        <motion.div
-          variants={sectionVariants}
-          className="mt-16 bg-gradient-to-r from-indigo-50 to-amber-50 rounded-xl p-8 sm:p-10 border border-indigo-100"
-        >
-          <p className="text-2xl font-serif text-indigo-900 italic text-center mb-3">
-            &quot;An equation means nothing to me unless it expresses a thought
-            of God.&quot;
-          </p>
-          <p className="text-center text-indigo-600 font-semibold">
-            — Srinivasa Ramanujan
-          </p>
-        </motion.div>
-      </motion.div>
+          </AnimatedSection>
+        </div>
+      </div>
     </div>
   );
 }

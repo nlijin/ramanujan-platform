@@ -1,27 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import AnimatedSection from "@/components/animations/AnimatedSection";
 
-const timelineVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.2,
-    },
-  },
+const cardVariant = {
+  hidden: { opacity: 0, x: -24 },
+  visible: { opacity: 1, x: 0 },
 };
-
-const itemVariants = {
-  hidden: { opacity: 0, x: -30 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.6,
-    },
-  },
+const cardVariantRight = {
+  hidden: { opacity: 0, x: 24 },
+  visible: { opacity: 1, x: 0 },
 };
 
 const events = [
@@ -83,15 +71,10 @@ const events = [
 
 export default function Timeline() {
   return (
-    <div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white via-indigo-50 to-white">
-      <motion.div
-        className="max-w-4xl mx-auto"
-        variants={timelineVariants}
-        initial="hidden"
-        animate="visible"
-      >
+    <div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-white via-indigo-50 to-white">
+      <div className="max-w-4xl mx-auto">
         {/* Page Header */}
-        <motion.div className="mb-16 text-center" variants={itemVariants}>
+        <AnimatedSection direction="up" className="mb-16 text-center">
           <h1 className="text-5xl sm:text-6xl font-bold text-gray-900 mb-4">
             Timeline of
             <span className="block bg-linear-to-r from-indigo-600 via-purple-600 to-amber-500 bg-clip-text text-transparent">
@@ -101,71 +84,74 @@ export default function Timeline() {
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Key moments that shaped a mathematical legend
           </p>
-        </motion.div>
+        </AnimatedSection>
 
         {/* Timeline Container */}
-        <div className="relative">
-          {/* Vertical Glowing Line */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-indigo-400 via-purple-500 to-amber-400 rounded-full shadow-lg shadow-indigo-500/50"></div>
+        <div className="relative flex flex-col items-stretch">
+          <div className="relative">
+            {/* Vertical Glowing Line (only between first and last event) */}
+            <div className="absolute left-1/2 top-8 bottom-8 transform -translate-x-1/2 w-1 bg-linear-to-b from-indigo-400 via-purple-500 to-amber-400 rounded-full shadow-lg shadow-indigo-500/50 z-0"></div>
 
-          {/* Timeline Items */}
-          <motion.div className="space-y-12" variants={timelineVariants}>
-            {events.map((event, index) => (
-              <motion.div
-                key={event.year}
-                variants={itemVariants}
-                className={`flex ${index % 2 === 0 ? "flex-row" : "flex-row-reverse"}`}
-              >
-                {/* Content Side */}
-                <div className="w-1/2 px-6">
+            {/* Timeline Items — each triggers on scroll enter */}
+            <div className="space-y-12">
+              {events.map((event, index) => {
+                const isEven = index % 2 === 0;
+                return (
                   <motion.div
-                    className="bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 hover:scale-105 p-6 border border-indigo-100 hover:border-indigo-300 group"
-                    whileHover={{ y: -5 }}
+                    key={event.year}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.55, ease: "easeOut" }}
+                    variants={isEven ? cardVariant : cardVariantRight}
+                    className={`flex ${isEven ? "flex-row" : "flex-row-reverse"}`}
                   >
-                    {/* Year Badge */}
-                    <div className="inline-block mb-3">
-                      <span className="inline-block px-4 py-1 bg-linear-to-r from-indigo-500 to-purple-500 text-white text-sm font-bold rounded-full">
-                        {event.year}
-                      </span>
+                    {/* Content Side */}
+                    <div className="w-1/2 px-6">
+                      <motion.div
+                        className="bg-white/80 backdrop-blur-sm rounded-lg shadow-md hover:shadow-xl transition-all duration-300 hover:scale-105 p-6 border border-indigo-100 hover:border-indigo-300 group"
+                        whileHover={{ y: -5 }}
+                      >
+                        {/* Year Badge */}
+                        <div className="inline-block mb-3">
+                          <span className="inline-block px-4 py-1 bg-linear-to-r from-indigo-500 to-purple-500 text-white text-sm font-bold rounded-full">
+                            {event.year}
+                          </span>
+                        </div>
+
+                        {/* Title */}
+                        <h3 className="text-2xl font-bold text-indigo-700 mb-2 group-hover:text-indigo-600 transition-colors">
+                          {event.title}
+                        </h3>
+
+                        {/* Description */}
+                        <p className="text-gray-700 leading-relaxed text-base">
+                          {event.description}
+                        </p>
+                      </motion.div>
                     </div>
 
-                    {/* Title */}
-                    <h3 className="text-2xl font-bold text-indigo-700 mb-2 group-hover:text-indigo-600 transition-colors">
-                      {event.title}
-                    </h3>
-
-                    {/* Description */}
-                    <p className="text-gray-700 leading-relaxed text-base">
-                      {event.description}
-                    </p>
+                    {/* Center Dot */}
+                    <div className="w-0 flex justify-center">
+                      <motion.div
+                        className="relative z-10"
+                        whileHover={{ scale: 1.5 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <div className="w-5 h-5 bg-indigo-400 rounded-full shadow-lg shadow-indigo-500/60 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 animate-pulse"></div>
+                        <div className="w-4 h-4 bg-indigo-600 rounded-full shadow-md absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 border-2 border-white"></div>
+                      </motion.div>
+                    </div>
                   </motion.div>
-                </div>
-
-                {/* Center Dot */}
-                <div className="w-0 flex justify-center">
-                  <motion.div
-                    className="relative z-10"
-                    whileHover={{ scale: 1.5 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {/* Outer glow */}
-                    <div className="w-5 h-5 bg-indigo-400 rounded-full shadow-lg shadow-indigo-500/60 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 animate-pulse"></div>
-
-                    {/* Inner dot */}
-                    <div className="w-4 h-4 bg-indigo-600 rounded-full shadow-md absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 border-2 border-white"></div>
-                  </motion.div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+                );
+              })}
+            </div>
+          </div>
 
           {/* End marker */}
-          <motion.div
-            variants={itemVariants}
-            className="flex justify-center mt-12"
-          >
+          <AnimatedSection direction="up" className="flex justify-center mt-12">
             <div className="text-center">
-              <div className="inline-block p-4 bg-gradient-to-r from-indigo-600 to-amber-500 rounded-full mb-3">
+              <div className="inline-block p-4 bg-linear-to-r from-indigo-600 to-amber-500 rounded-full mb-3">
                 <svg
                   className="w-6 h-6 text-white"
                   fill="currentColor"
@@ -178,12 +164,13 @@ export default function Timeline() {
                 A Mathematical Legacy
               </p>
             </div>
-          </motion.div>
+          </AnimatedSection>
         </div>
 
         {/* Footer Note */}
-        <motion.div
-          variants={itemVariants}
+        <AnimatedSection
+          direction="up"
+          delay={0.1}
           className="mt-16 bg-indigo-50 rounded-lg p-8 border border-indigo-200 text-center"
         >
           <p className="text-gray-700 leading-relaxed max-w-2xl mx-auto">
@@ -192,8 +179,8 @@ export default function Timeline() {
             than a century after his death. His work remains as relevant today
             as it was in his lifetime.
           </p>
-        </motion.div>
-      </motion.div>
+        </AnimatedSection>
+      </div>
     </div>
   );
 }

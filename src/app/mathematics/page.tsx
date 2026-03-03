@@ -2,8 +2,15 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, Suspense } from "react";
+import dynamic from "next/dynamic";
 import Button from "@/components/Button";
+import AnimatedSection from "@/components/animations/AnimatedSection";
+
+const Interactive1729 = dynamic(
+  () => import("@/components/3d/Interactive1729"),
+  { ssr: false },
+);
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -188,90 +195,99 @@ export default function Mathematics() {
         </motion.div>
 
         {/* Interactive 1729 Section */}
-        <motion.div
-          variants={cardVariants}
-          className="my-16 bg-linear-to-br from-amber-50 via-orange-50 to-red-50 rounded-xl p-8 sm:p-12 border-2 border-amber-200"
-        >
-          <div className="max-w-2xl mx-auto">
-            <h2 className="text-3xl font-bold text-amber-900 mb-3">
-              The Hardy-Ramanujan Number
-            </h2>
-            <p className="text-amber-800 mb-6 leading-relaxed">
-              Legend has it that when Hardy visited Ramanujan in the hospital,
-              he mentioned that his taxi number was 1729, which he considered
-              quite dull. Ramanujan replied: &ldquo;No, it is a very interesting
-              number! It is the smallest number expressible as the sum of two
-              cubes in two different ways.&rdquo;
-            </p>
-
-            <div className="bg-white rounded-lg p-6 mb-6 border border-amber-200">
-              <p className="text-gray-600 mb-4 font-semibold">
-                Can you find that special number?
+        <AnimatedSection direction="up" delay={0.1}>
+          <div className="my-16 bg-linear-to-br from-amber-50 via-orange-50 to-red-50 rounded-xl p-8 sm:p-12 border-2 border-amber-200">
+            <div className="max-w-2xl mx-auto">
+              {/* 3D Interactive Sphere */}
+              <Suspense
+                fallback={
+                  <div className="w-full h-60 flex items-center justify-center text-amber-400 text-sm">
+                    Loading 3D&hellip;
+                  </div>
+                }
+              >
+                <Interactive1729 />
+              </Suspense>
+              <h2 className="text-3xl font-bold text-amber-900 mb-3">
+                The Hardy-Ramanujan Number
+              </h2>
+              <p className="text-amber-800 mb-6 leading-relaxed">
+                Legend has it that when Hardy visited Ramanujan in the hospital,
+                he mentioned that his taxi number was 1729, which he considered
+                quite dull. Ramanujan replied: &ldquo;No, it is a very
+                interesting number! It is the smallest number expressible as the
+                sum of two cubes in two different ways.&rdquo;
               </p>
-              <div className="flex gap-3">
-                <input
-                  type="number"
-                  value={guessNumber}
-                  onChange={(e) => setGuessNumber(e.target.value)}
-                  placeholder="Enter a number..."
-                  className="flex-1 px-4 py-3 rounded-lg border-2 border-amber-200 focus:border-amber-500 focus:outline-none text-lg transition-colors"
-                  onKeyPress={(e) =>
-                    e.key === "Enter" && setGuessNumber(guessNumber)
-                  }
-                />
-                <Button
-                  onClick={() => setGuessNumber(guessNumber)}
-                  variant="primary"
-                  size="md"
-                  className="bg-linear-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600"
-                >
-                  Check
-                </Button>
+
+              <div className="bg-white rounded-lg p-6 mb-6 border border-amber-200">
+                <p className="text-gray-600 mb-4 font-semibold">
+                  Can you find that special number?
+                </p>
+                <div className="flex gap-3">
+                  <input
+                    type="number"
+                    value={guessNumber}
+                    onChange={(e) => setGuessNumber(e.target.value)}
+                    placeholder="Enter a number..."
+                    className="flex-1 px-4 py-3 rounded-lg border-2 border-amber-200 focus:border-amber-500 focus:outline-none text-lg transition-colors"
+                    onKeyPress={(e) =>
+                      e.key === "Enter" && setGuessNumber(guessNumber)
+                    }
+                  />
+                  <Button
+                    onClick={() => setGuessNumber(guessNumber)}
+                    variant="primary"
+                    size="md"
+                    className="bg-linear-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600"
+                  >
+                    Check
+                  </Button>
+                </div>
+
+                {hasGuessed && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className={`mt-4 p-4 rounded-lg ${
+                      isCorrect
+                        ? "bg-green-50 border-2 border-green-400"
+                        : "bg-red-50 border-2 border-red-400"
+                    }`}
+                  >
+                    {isCorrect ? (
+                      <div>
+                        <p className="text-green-700 font-bold text-lg mb-2">
+                          🎉 You found it! The Hardy-Ramanujan Number!
+                        </p>
+                        <p className="text-green-600">
+                          1729 = 1³ + 12³ = 9³ + 10³
+                        </p>
+                        <p className="text-green-600 text-sm mt-2">
+                          Ramanujan&rsquo;s incredible intuition allowed him to
+                          recognize this property instantly!
+                        </p>
+                      </div>
+                    ) : (
+                      <p className="text-red-700 font-semibold">
+                        Not quite! The number {guessNumber} isn&rsquo;t as
+                        special as 1729. Try again! 💭
+                      </p>
+                    )}
+                  </motion.div>
+                )}
               </div>
 
-              {hasGuessed && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className={`mt-4 p-4 rounded-lg ${
-                    isCorrect
-                      ? "bg-green-50 border-2 border-green-400"
-                      : "bg-red-50 border-2 border-red-400"
-                  }`}
-                >
-                  {isCorrect ? (
-                    <div>
-                      <p className="text-green-700 font-bold text-lg mb-2">
-                        🎉 You found it! The Hardy-Ramanujan Number!
-                      </p>
-                      <p className="text-green-600">
-                        1729 = 1³ + 12³ = 9³ + 10³
-                      </p>
-                      <p className="text-green-600 text-sm mt-2">
-                        Ramanujan&rsquo;s incredible intuition allowed him to
-                        recognize this property instantly!
-                      </p>
-                    </div>
-                  ) : (
-                    <p className="text-red-700 font-semibold">
-                      Not quite! The number {guessNumber} isn&rsquo;t as special
-                      as 1729. Try again! 💭
-                    </p>
-                  )}
-                </motion.div>
-              )}
-            </div>
-
-            <div className="bg-amber-100 rounded-lg p-4 text-sm text-amber-900">
-              <p className="font-semibold mb-2">Fun Fact:</p>
-              <p>
-                This story perfectly captures Ramanujan&rsquo;s unique
-                ability&mdash;to instantly recognize mathematical properties
-                that would take others years to discover!
-              </p>
+              <div className="bg-amber-100 rounded-lg p-4 text-sm text-amber-900">
+                <p className="font-semibold mb-2">Fun Fact:</p>
+                <p>
+                  This story perfectly captures Ramanujan&rsquo;s unique
+                  ability&mdash;to instantly recognize mathematical properties
+                  that would take others years to discover!
+                </p>
+              </div>
             </div>
           </div>
-        </motion.div>
+        </AnimatedSection>
 
         {/* Explore More */}
         <motion.div variants={cardVariants} className="mt-12 text-center">

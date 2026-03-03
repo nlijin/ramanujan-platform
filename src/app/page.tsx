@@ -3,7 +3,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import dynamic from "next/dynamic";
+import { Suspense } from "react";
 import Button from "@/components/Button";
+
+const HeroScene = dynamic(() => import("@/components/3d/HeroScene"), {
+  ssr: false,
+});
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -52,9 +58,14 @@ export default function Home() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center pt-20 pb-20 px-4 sm:px-6 lg:px-8">
+    <div className="relative flex min-h-screen items-center justify-center pt-20 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      {/* 3D Background Scene */}
+      <Suspense fallback={null}>
+        <HeroScene />
+      </Suspense>
+      {/* Hero Content - sits above 3D layer */}
       <motion.div
-        className="w-full max-w-6xl"
+        className="relative z-10 w-full max-w-6xl"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -199,7 +210,7 @@ export default function Home() {
               animate="animate"
             >
               <Image
-                src="/images/ramanujan.jpg"
+                src="/images/ramanujan.png"
                 alt="Srinivasa Ramanujan portrait"
                 fill
                 className="object-contain drop-shadow-2xl"

@@ -36,25 +36,23 @@ body {
   position: relative;
 }
 
-/* Subtle animated background overlay */
-body::before {
+/* Animated indigo to purple gradient overlay */
+body::after {
   content: "";
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(
-    45deg,
-    rgba(79, 70, 229, 0.02) 0%,
-    rgba(168, 85, 247, 0.02) 50%,
-    rgba(79, 70, 229, 0.02) 100%
-  );
-  background-size: 400% 400%;
-  animation: softGradientShift 25s ease-in-out infinite;
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
+  opacity: 0.18;
+  background: linear-gradient(120deg, #4f46e5 0%, #a855f7 100%);
+  background-size: 200% 200%;
+  animation: indigoPurpleShift 24s ease-in-out infinite;
 }
+
+/* Remove or keep the old overlay as desired. The new one is more visible but still subtle. */
 
 html,
 body.bg-ramanujan-gradient {
@@ -87,17 +85,15 @@ button {
 }
 
 /* Subtle gradient animation keyframes */
-@keyframes softGradientShift {
+
+@keyframes indigoPurpleShift {
   0% {
     background-position: 0% 50%;
-    opacity: 0.5;
   }
   50% {
     background-position: 100% 50%;
-    opacity: 0.8;
   }
   100% {
     background-position: 0% 50%;
-    opacity: 0.5;
   }
 }
